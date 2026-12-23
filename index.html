@@ -416,6 +416,43 @@
       cursor: pointer;
     }
 
+    /* ─── Cómo comprar ──────────────────────────────────────── */
+    .buying { padding: 6rem 0; background: var(--sand); }
+    .buying-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .buying-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem 3rem;
+    }
+    .buying-item {
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--caramel);
+      scroll-margin-top: 110px;
+    }
+    .buying-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--espresso);
+      margin-bottom: 0.6rem;
+    }
+    .buying-item p { font-size: 0.95rem; color: var(--bark); }
+    .buying-item a {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--espresso);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     /* ─── About / Nosotros ──────────────────────────────────── */
     .about { padding: 7rem 0; background: var(--warm-white); }
     .about-inner {
@@ -639,11 +676,16 @@
       .hero-image img { min-height: 0; }
       .hero-badge { display: none; }
 
+      .buying { padding: 4rem 0; }
+      .buying-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+
       .about-inner { grid-template-columns: 1fr; }
       .about-img-main img { height: 300px; }
 
       .contact-inner { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
+
+      .buying-list { grid-template-columns: 1fr; gap: 2rem; }
 
       .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
 
@@ -753,6 +795,36 @@
       <a class="btn-whatsapp" target="_blank" rel="noopener">Consultar por WhatsApp</a>
     </div>
   </dialog>
+
+
+  <!-- ═══ CÓMO COMPRAR ══════════════════════════════════════════ -->
+  <section class="buying" id="compra">
+    <div class="container">
+      <div class="buying-inner">
+        <h2 class="section-title reveal">Comprá con<br>tranquilidad</h2>
+
+        <div class="buying-list reveal reveal-delay-1">
+          <div class="buying-item" id="envios">
+            <h3>Envío sin costo a Garupá</h3>
+            <p>También llevamos a Posadas y Candelaria. En esos casos el envío tiene un costo que acordamos con vos al momento de la compra.</p>
+          </div>
+          <div class="buying-item" id="garantia">
+            <h3>Garantía de por vida</h3>
+            <p>Hay clientes que siguen usando muebles que fabricamos hace más de 10 años.</p>
+          </div>
+          <div class="buying-item" id="pagos">
+            <h3>Pagá como prefieras</h3>
+            <p>Efectivo, transferencia o tarjeta. También podés pagar en cuotas.</p>
+          </div>
+          <div class="buying-item" id="a-medida">
+            <h3>Muebles a medida</h3>
+            <p>Además de los muebles que tenemos en el local, fabricamos el que necesitás para tu espacio.</p>
+            <a href="https://wa.me/5493764883868?text=Hola!%20Quiero%20consultar%20por%20un%20mueble%20a%20medida." target="_blank" rel="noopener">Pedir un mueble a medida</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
 
   <!-- ═══ NOSOTROS ══════════════════════════════════════════════ -->
@@ -885,6 +957,7 @@
               <option>Comedor</option>
               <option>Oficina & Estudio</option>
               <option>Exterior & Jardín</option>
+              <option>Mueble a medida</option>
               <option>Otro</option>
             </select>
           </div>
@@ -942,6 +1015,9 @@
           <ul>
             <li><a href="#nosotros">Quiénes somos</a></li>
             <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#envios">Envíos y entregas</a></li>
+            <li><a href="#garantia">Garantía</a></li>
+            <li><a href="#pagos">Formas de pago</a></li>
           </ul>
         </div>
 
