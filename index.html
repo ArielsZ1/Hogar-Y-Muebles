@@ -21,7 +21,8 @@
       --bark:        #5c3d2e;
       --moss:        #7a8c6e;
       --text:        #2a1f18;
-      --text-muted:  #8a7a70;
+      --text-muted:  #6b5a4f;
+      --caramel-ink: #855c2c; /* caramelo oscuro, para textos sobre fondo claro */
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-body:    'DM Sans', sans-serif;
       --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -40,17 +41,20 @@
     }
     img { display: block; width: 100%; object-fit: cover; }
     a { text-decoration: none; color: inherit; }
+    :focus-visible { outline: 2px solid var(--caramel-ink); outline-offset: 3px; }
+    footer :focus-visible { outline-color: var(--caramel); }
+    h1, h2, h3, strong { font-variant-numeric: lining-nums; }
 
     /* ─── Utilities ─────────────────────────────────────────── */
     .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
 
     .section-label {
       font-family: var(--font-body);
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--caramel);
+      color: var(--caramel-ink);
     }
 
     .section-title {
@@ -95,7 +99,7 @@
       color: var(--bark);
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--caramel); }
+    .nav-links a:hover { color: var(--caramel-ink); }
 
     .nav-cta {
       font-size: 0.78rem;
@@ -161,7 +165,7 @@
       color: var(--espresso);
       margin-bottom: 1.5rem;
     }
-    .hero-title em { font-style: italic; color: var(--caramel); }
+    .hero-title em { font-style: italic; color: var(--caramel-ink); }
 
     .hero-desc {
       font-size: 1rem;
@@ -223,7 +227,7 @@
       color: var(--espresso);
     }
     .hero-badge span {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -247,11 +251,11 @@
       color: var(--caramel);
     }
     .stat-item span {
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--sand);
-      opacity: 0.75;
+      opacity: 0.9;
     }
 
     /* ─── Products ──────────────────────────────────────────── */
@@ -328,22 +332,22 @@
       padding: 1.2rem 1.3rem 1.5rem;
     }
     .product-info .cat {
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--caramel);
+      color: var(--caramel-ink);
       display: block;
       margin-bottom: 0.3rem;
     }
     .product-info h3 {
       font-family: var(--font-display);
-      font-size: 1.1rem;
+      font-size: 1.4rem;
       font-weight: 400;
       color: var(--espresso);
       margin-bottom: 0.6rem;
     }
     .product-info p {
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       margin-bottom: 1rem;
       line-height: 1.6;
@@ -492,11 +496,11 @@
     .value-item strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 1.25rem;
       color: var(--espresso);
       margin-bottom: 0.3rem;
     }
-    .value-item span { font-size: 0.8rem; color: var(--text-muted); }
+    .value-item span { font-size: 0.92rem; color: var(--text-muted); }
 
     /* ─── Contact ───────────────────────────────────────────── */
     .contact { padding: 6rem 0; background: var(--cream); }
@@ -512,7 +516,10 @@
 
     .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
     .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .icon { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; }
+    .icon-line { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .contact-icon {
+      color: var(--cream);
       width: 42px; height: 42px;
       background: var(--espresso);
       border-radius: 3px;
@@ -522,38 +529,38 @@
     }
     .contact-text strong {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--caramel);
+      color: var(--caramel-ink);
       margin-bottom: 0.2rem;
     }
     .contact-text span {
-      font-size: 0.92rem;
+      font-size: 1rem;
       color: var(--text);
     }
 
     .social-links { display: flex; gap: 0.8rem; margin-top: 2rem; }
     .social-btn {
-      width: 40px; height: 40px;
+      width: 44px; height: 44px;
       border: 1.5px solid var(--caramel);
       border-radius: 3px;
       display: flex; align-items: center; justify-content: center;
       font-size: 1rem;
-      color: var(--caramel);
+      color: var(--caramel-ink);
       transition: all 0.2s;
       cursor: pointer;
     }
-    .social-btn:hover { background: var(--caramel); color: white; }
+    .social-btn:hover { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
 
     /* Formulario */
     .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
     .form-group label {
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--bark);
     }
@@ -562,18 +569,22 @@
     .form-group select {
       padding: 0.8rem 1rem;
       background: var(--warm-white);
-      border: 1.5px solid var(--sand);
+      border: 1.5px solid #a08c7a;
       border-radius: 2px;
       font-family: var(--font-body);
-      font-size: 0.9rem;
+      font-size: 1rem;
       color: var(--text);
-      outline: none;
       transition: border-color 0.2s;
       -webkit-appearance: none;
     }
     .form-group input:focus,
     .form-group textarea:focus,
     .form-group select:focus { border-color: var(--caramel); }
+    .form-group select {
+      line-height: 1.5;
+      padding-right: 2.6rem;
+      background: var(--warm-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c3d2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 20px;
+    }
     .form-group textarea { resize: vertical; min-height: 110px; }
     .form-submit {
       padding: 1rem 2.5rem;
@@ -608,16 +619,16 @@
       margin-bottom: 1rem;
     }
     .footer-logo span { color: var(--caramel); font-style: italic; }
-    .footer-brand p { color: rgba(245,240,232,0.55); font-size: 0.88rem; line-height: 1.75; }
+    .footer-brand p { color: rgba(245,240,232,0.8); font-size: 0.95rem; line-height: 1.75; }
     .footer-col h4 {
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--caramel);
       margin-bottom: 1.2rem;
     }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
-    .footer-col ul a { font-size: 0.85rem; color: rgba(245,240,232,0.6); transition: color 0.2s; }
+    .footer-col ul a { font-size: 0.95rem; color: rgba(245,240,232,0.8); transition: color 0.2s; }
     .footer-col ul a:hover { color: var(--caramel); }
     .footer-bottom {
       display: flex;
@@ -628,7 +639,27 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .footer-bottom p { font-size: 0.78rem; color: rgba(245,240,232,0.4); }
+    .footer-bottom p { font-size: 0.85rem; color: rgba(245,240,232,0.7); }
+
+    /* ─── Botón fijo de WhatsApp ────────────────────────────── */
+    /* A la izquierda: el chatbot suele ocupar la esquina derecha */
+    .whatsapp-float {
+      position: fixed;
+      left: 1.2rem; bottom: 1.2rem;
+      z-index: 90;
+      width: 56px; height: 56px;
+      display: flex; align-items: center; justify-content: center;
+      background: #0f7a43;
+      color: white;
+      border-radius: 50%;
+      box-shadow: 0 6px 20px rgba(42, 31, 24, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s, background 0.2s;
+    }
+    .whatsapp-float.visible { opacity: 1; visibility: visible; }
+    .whatsapp-float:hover { background: #0b6135; }
+    .whatsapp-float .icon { width: 28px; height: 28px; }
 
     /* ─── Scroll animations ─────────────────────────────────── */
     .reveal {
@@ -660,7 +691,7 @@
         gap: 0;
         position: absolute;
         top: 100%; left: 0; right: 0;
-        padding: 0.5rem 2rem 1rem;
+        padding: 0.5rem 1.5rem 1rem;
         background: var(--warm-white);
         border-bottom: 1px solid var(--sand);
       }
@@ -668,7 +699,7 @@
       nav.open .nav-cta { display: block; margin-left: auto; margin-right: 1rem; }
 
       .hero { grid-template-columns: 1fr; min-height: 0; }
-      .hero-content { padding: 2.5rem 2rem 3rem; }
+      .hero-content { padding: 2.5rem 1.5rem 3rem; }
       .hero-tag .section-label { letter-spacing: 0.14em; }
       .hero-actions a { flex: 1 1 auto; padding: 0.9rem 1.2rem; text-align: center; }
       /* En celular la foto va arriba; el dato "+200" ya aparece en la franja de abajo */
@@ -676,7 +707,16 @@
       .hero-image img { min-height: 0; }
       .hero-badge { display: none; }
 
-      .buying { padding: 4rem 0; }
+      nav { padding: 0.8rem 1.5rem; }
+      .container { padding: 0 1.5rem; }
+      .product-filters { gap: 0.4rem; }
+      .filter-btn { padding: 0.6rem 0.7rem; letter-spacing: 0.02em; }
+      .products, .about, .contact, .buying { padding: 4rem 0; }
+      .products-header { margin-bottom: 2.2rem; }
+      .stats-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+      .about-inner, .contact-inner { gap: 2.5rem; }
+      .form-submit { align-self: stretch; }
+      footer { padding-bottom: 6rem; }
       .buying-inner { grid-template-columns: 1fr; gap: 2.5rem; }
 
       .about-inner { grid-template-columns: 1fr; }
@@ -691,9 +731,25 @@
 
       .products-grid { grid-template-columns: 1fr; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Íconos: Lucide (licencia ISC) y Simple Icons (CC0) -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  </svg>
 
   <!-- ═══ NAVBAR ════════════════════════════════════════════════ -->
   <nav id="navbar">
@@ -889,7 +945,7 @@
           <div class="contact-details">
 
             <div class="contact-item">
-              <div class="contact-icon">📍</div>
+              <div class="contact-icon"><svg class="icon icon-line" aria-hidden="true"><use href="#i-map-pin"/></svg></div>
               <div class="contact-text">
                 <strong>Dirección</strong>
                 <span>Av. Las Américas c/Irigoyen 3027<br>Garupá, Misiones</span>
@@ -897,7 +953,7 @@
             </div>
 
             <div class="contact-item">
-              <div class="contact-icon">📞</div>
+              <div class="contact-icon"><svg class="icon icon-line" aria-hidden="true"><use href="#i-phone"/></svg></div>
               <div class="contact-text">
                 <strong>Teléfono / WhatsApp</strong>
                 <a href="https://wa.me/5493764883868" target="_blank" rel="noopener" style="color:inherit;">
@@ -907,7 +963,7 @@
             </div>
 
             <div class="contact-item">
-              <div class="contact-icon">✉️</div>
+              <div class="contact-icon"><svg class="icon icon-line" aria-hidden="true"><use href="#i-mail"/></svg></div>
               <div class="contact-text">
                 <strong>Email</strong>
                 <a href="mailto:arielzu70@gmail.com" style="color:inherit;">
@@ -917,7 +973,7 @@
             </div>
 
             <div class="contact-item">
-              <div class="contact-icon">🕐</div>
+              <div class="contact-icon"><svg class="icon icon-line" aria-hidden="true"><use href="#i-clock"/></svg></div>
               <div class="contact-text">
                 <strong>Horario de atención</strong>
                 <span>Lun–Vie: 8:30–12:00 · 16:00–20:30<br>Sábados: 9:00–11:45</span>
@@ -927,8 +983,8 @@
           </div>
 
           <div class="social-links">
-            <a href="https://www.instagram.com/hoga_rymuebles?utm_source=qr&igsh=MWtjYXRwbjRscDdnbQ==" target="_blank" rel="noopener" class="social-btn" title="Instagram">📸</a>
-            <a href="https://wa.me/5493764883868" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">💬</a>
+            <a href="https://www.instagram.com/hoga_rymuebles?utm_source=qr&igsh=MWtjYXRwbjRscDdnbQ==" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a href="https://wa.me/5493764883868" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
           </div>
         </div>
 
@@ -1038,6 +1094,11 @@
   </footer>
 
 
+  <a class="whatsapp-float" href="https://wa.me/5493764883868?text=Hola!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+
+
   <!-- ═══ JAVASCRIPT ════════════════════════════════════════════ -->
   <script src="productos.js"></script>
   <script>
@@ -1091,7 +1152,7 @@
       foto.addEventListener('click', () => ampliarFoto(p));
       const img = crear('img');
       img.loading = 'lazy';
-      ponerFoto(img, p, '(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px');
+      ponerFoto(img, p, '(max-width: 768px) calc(100vw - 3rem), (max-width: 1024px) calc(50vw - 3rem), 370px');
       foto.append(img);
 
       const tienePrecio = typeof p.precio === 'number';
@@ -1154,6 +1215,16 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── Botón fijo de WhatsApp ────────────────────────────── */
+    // No se muestra sobre la portada ni sobre Contacto, que ya tienen sus propios botones
+    const botonFijo = document.querySelector('.whatsapp-float');
+    const zonasSinBoton = new Set();
+    const observerBoton = new IntersectionObserver(entries => {
+      entries.forEach(e => zonasSinBoton[e.isIntersecting ? 'add' : 'delete'](e.target));
+      botonFijo.classList.toggle('visible', zonasSinBoton.size === 0);
+    });
+    ['inicio', 'contacto'].forEach(id => observerBoton.observe(document.getElementById(id)));
 
     /* ── Navbar sombra al hacer scroll ─────────────────────── */
     window.addEventListener('scroll', () => {
