@@ -115,7 +115,9 @@
       flex-direction: column;
       gap: 5px;
       cursor: pointer;
-      padding: 4px;
+      padding: 12px 8px;
+      background: none;
+      border: none;
     }
     .hamburger span {
       width: 24px; height: 2px;
@@ -169,7 +171,8 @@
       line-height: 1.8;
     }
 
-    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .hero-actions a { white-space: nowrap; }
 
     .btn-primary {
       padding: 0.9rem 2.2rem;
@@ -548,8 +551,24 @@
       .nav-links, .nav-cta { display: none; }
       .hamburger { display: flex; }
 
+      /* Menú desplegado */
+      nav.open .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        padding: 0.5rem 2rem 1rem;
+        background: var(--warm-white);
+        border-bottom: 1px solid var(--sand);
+      }
+      nav.open .nav-links a { display: block; padding: 0.8rem 0; }
+      nav.open .nav-cta { display: block; margin-left: auto; margin-right: 1rem; }
+
       .hero { grid-template-columns: 1fr; }
       .hero-content { padding: 3rem 2rem; }
+      .hero-tag .section-label { letter-spacing: 0.14em; }
+      .hero-actions a { flex: 1 1 auto; padding: 0.9rem 1.2rem; text-align: center; }
       .hero-image { display: none; }
 
       .about-inner { grid-template-columns: 1fr; }
@@ -573,15 +592,15 @@
     <a href="#" class="nav-logo">
       <img src="images/logo.jpeg" alt="Hogar y Muebles">
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="menu">
       <li><a href="#productos">Catálogo</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <a href="#contacto" class="nav-cta">Consultanos</a>
-    <div class="hamburger" onclick="toggleMenu()">
+    <button type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span></span>
-    </div>
+    </button>
   </nav>
 
 
@@ -837,7 +856,6 @@
           </div>
 
           <div class="social-links">
-            <a href="#" class="social-btn" title="Facebook">f</a>
             <a href="https://www.instagram.com/hoga_rymuebles?utm_source=qr&igsh=MWtjYXRwbjRscDdnbQ==" target="_blank" rel="noopener" class="social-btn" title="Instagram">📸</a>
             <a href="https://wa.me/5493764883868" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">💬</a>
           </div>
@@ -925,15 +943,12 @@
           <ul>
             <li><a href="#nosotros">Quiénes somos</a></li>
             <li><a href="#contacto">Contacto</a></li>
-            <li><a href="#">Envíos y entregas</a></li>
-            <li><a href="#">Garantía</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Seguinos</h4>
           <ul>
-            <li><a href="#">Facebook</a></li>
             <li><a href="https://www.instagram.com/hoga_rymuebles?utm_source=qr&igsh=MWtjYXRwbjRscDdnbQ==" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://wa.me/5493764883868" target="_blank" rel="noopener">WhatsApp</a></li>
           </ul>
@@ -942,7 +957,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2025 Hogar y Muebles. Todos los derechos reservados.</p>
+        <p>© 2026 Hogar y Muebles. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
@@ -969,16 +984,26 @@
     });
 
     /* ── Menú mobile ───────────────────────────────────────── */
-    function toggleMenu() {
-      const links = document.querySelector('.nav-links');
-      const cta   = document.querySelector('.nav-cta');
-      if (!links) return;
-      const isOpen = links.style.display === 'flex';
-      links.style.cssText = isOpen
-        ? ''
-        : 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--warm-white);padding:1.5rem 2rem;gap:1rem;border-bottom:1px solid var(--sand);z-index:99';
-      if (cta) cta.style.display = isOpen ? '' : 'block';
+    const navbar = document.getElementById('navbar');
+    const hamburger = navbar.querySelector('.hamburger');
+
+    function setMenu(abierto) {
+      navbar.classList.toggle('open', abierto);
+      hamburger.setAttribute('aria-expanded', abierto);
+      hamburger.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
     }
+
+    hamburger.addEventListener('click', () => setMenu(!navbar.classList.contains('open')));
+
+    // Se cierra al elegir una sección, al tocar afuera o con Escape
+    navbar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', e => { if (!navbar.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navbar.classList.contains('open')) {
+        setMenu(false);
+        hamburger.focus();
+      }
+    });
 
     /* ── Formulario → WhatsApp ─────────────────────────────── */
     function enviarFormulario() {
