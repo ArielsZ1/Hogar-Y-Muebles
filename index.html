@@ -565,11 +565,14 @@
       nav.open .nav-links a { display: block; padding: 0.8rem 0; }
       nav.open .nav-cta { display: block; margin-left: auto; margin-right: 1rem; }
 
-      .hero { grid-template-columns: 1fr; }
-      .hero-content { padding: 3rem 2rem; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .hero-content { padding: 2.5rem 2rem 3rem; }
       .hero-tag .section-label { letter-spacing: 0.14em; }
       .hero-actions a { flex: 1 1 auto; padding: 0.9rem 1.2rem; text-align: center; }
-      .hero-image { display: none; }
+      /* En celular la foto va arriba; el dato "+200" ya aparece en la franja de abajo */
+      .hero-image { order: -1; height: 38vh; min-height: 220px; }
+      .hero-image img { min-height: 0; }
+      .hero-badge { display: none; }
 
       .about-inner { grid-template-columns: 1fr; }
       .about-img-main img { height: 300px; }
@@ -590,7 +593,7 @@
   <!-- ═══ NAVBAR ════════════════════════════════════════════════ -->
   <nav id="navbar">
     <a href="#" class="nav-logo">
-      <img src="images/logo.jpeg" alt="Hogar y Muebles">
+      <img src="images/web/logo-160.webp" width="160" height="160" alt="Hogar y Muebles">
     </a>
     <ul class="nav-links" id="menu">
       <li><a href="#productos">Catálogo</a></li>
@@ -625,8 +628,8 @@
     </div>
 
     <div class="hero-image">
-      <!-- Interior.jpeg — capital I, como está en GitHub -->
-      <img src="images/Interior.jpeg" alt="Interior del showroom Hogar y Muebles">
+      <!-- Versiones livianas en images/web; originales en images -->
+      <img src="images/web/interior-1200.webp" srcset="images/web/interior-800.webp 800w, images/web/interior-1200.webp 1200w, images/web/interior-1599.webp 1599w" sizes="(max-width: 768px) 100vw, 1300px" width="1200" height="675" fetchpriority="high" alt="Interior del showroom Hogar y Muebles">
       <div class="hero-badge">
         <strong>+200</strong>
         <span>Productos disponibles</span>
@@ -674,7 +677,7 @@
         <!-- 1. Placar -->
         <div class="product-card reveal">
           <div class="product-img">
-            <img src="images/Placar 1.60x.2.20x0.53m.jpeg" alt="Placar 1.60×2.20×0.53m">
+            <img src="images/web/placar-800.webp" srcset="images/web/placar-480.webp 480w, images/web/placar-800.webp 800w, images/web/placar-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="800" height="1067" loading="lazy" alt="Placar 1.60×2.20×0.53m">
           </div>
           <div class="product-info">
             <span class="cat">Dormitorio</span>
@@ -687,10 +690,10 @@
           </div>
         </div>
 
-        <!-- 2. Frente placard — pendiente de subir a GitHub -->
+        <!-- 2. Frente placard -->
         <div class="product-card reveal reveal-delay-1">
           <div class="product-img">
-            <img src="images/Frente placard 1.70x2.40m.jpeg" alt="Frente Placard 1.70×2.40m">
+            <img src="images/web/frente-placard-720.webp" srcset="images/web/frente-placard-480.webp 480w, images/web/frente-placard-720.webp 720w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="720" height="960" loading="lazy" alt="Frente Placard 1.70×2.40m">
           </div>
           <div class="product-info">
             <span class="cat">Dormitorio</span>
@@ -706,7 +709,7 @@
         <!-- 3. Chifoniers -->
         <div class="product-card reveal reveal-delay-2">
           <div class="product-img">
-            <img src="images/Chifoniers.jpeg" alt="Chifoniers">
+            <img src="images/web/chifoniers-800.webp" srcset="images/web/chifoniers-480.webp 480w, images/web/chifoniers-800.webp 800w, images/web/chifoniers-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="800" height="1067" loading="lazy" alt="Chifoniers">
           </div>
           <div class="product-info">
             <span class="cat">Dormitorio</span>
@@ -722,7 +725,7 @@
         <!-- 4. Juego de Comedor Tapizado -->
         <div class="product-card reveal reveal-delay-1">
           <div class="product-img">
-            <img src="images/Juego de Comedor Tapizado.jpeg" alt="Juego de Comedor Tapizado">
+            <img src="images/web/juego-comedor-800.webp" srcset="images/web/juego-comedor-480.webp 480w, images/web/juego-comedor-800.webp 800w, images/web/juego-comedor-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="800" height="1067" loading="lazy" alt="Juego de Comedor Tapizado">
           </div>
           <div class="product-info">
             <span class="cat">Comedor</span>
@@ -738,7 +741,7 @@
         <!-- 5. Modular Cristalero -->
         <div class="product-card reveal reveal-delay-2">
           <div class="product-img">
-            <img src="images/Modular Cristalero 1.20m.jpeg" alt="Modular Cristalero 1.20m">
+            <img src="images/web/modular-cristalero-800.webp" srcset="images/web/modular-cristalero-480.webp 480w, images/web/modular-cristalero-800.webp 800w, images/web/modular-cristalero-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="800" height="1067" loading="lazy" alt="Modular Cristalero 1.20m">
           </div>
           <div class="product-info">
             <span class="cat">Living</span>
@@ -763,8 +766,8 @@
 
         <div class="about-images reveal">
           <div class="about-img-main">
-            <!-- Interior.jpeg — misma foto que el hero, capital I -->
-            <img src="images/Interior.jpeg" alt="Interior del local Hogar y Muebles">
+            <!-- Misma foto que la portada -->
+            <img src="images/web/interior-1200.webp" srcset="images/web/interior-800.webp 800w, images/web/interior-1200.webp 1200w, images/web/interior-1599.webp 1599w" sizes="(max-width: 768px) 100vw, 860px" width="1200" height="675" loading="lazy" alt="Interior del local Hogar y Muebles">
           </div>
         </div>
 
