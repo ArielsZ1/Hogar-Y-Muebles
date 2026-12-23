@@ -261,51 +261,72 @@
     .products-header .section-title { margin-bottom: 1rem; }
     .products-header p { color: var(--text-muted); max-width: 480px; margin: 0 auto; }
 
-    /* 3 columnas en escritorio, 5 tarjetas: fila 1 con 3, fila 2 con 2 centradas */
+    .product-filters {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      padding: 0.6rem 1.3rem;
+      background: transparent;
+      border: 1.5px solid var(--sand);
+      border-radius: 2px;
+      font: 500 0.8rem var(--font-body);
+      letter-spacing: 0.08em;
+      color: var(--bark);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--caramel); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--espresso); border-color: var(--espresso); color: var(--cream);
+    }
+
     .products-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
-    /* Las últimas 2 tarjetas se ubican en columnas 1 y 2 para quedar centradas
-       (la columna 3 queda vacía visualmente a la derecha) */
-    .products-grid .product-card:nth-child(4) { grid-column: 1; }
-    .products-grid .product-card:nth-child(5) { grid-column: 2; }
+    .products-empty { grid-column: 1 / -1; text-align: center; color: var(--text-muted); }
 
     .product-card {
+      display: flex;
+      flex-direction: column;
       background: var(--warm-white);
       border-radius: 3px;
       overflow: hidden;
       transition: transform var(--transition), box-shadow var(--transition);
     }
+    .product-card[hidden] { display: none; }
     .product-card:hover {
       transform: translateY(-6px);
       box-shadow: 0 20px 50px rgba(61, 43, 31, 0.12);
     }
 
-    .product-img { position: relative; }
-    .product-img img { height: 260px; object-fit: cover; width: 100%; }
-
-    /* Placeholder visible cuando falta la imagen */
-    .product-img .img-placeholder {
-      height: 260px;
+    .product-img {
+      position: relative;
+      display: block;
       width: 100%;
+      border: none;
       background: var(--sand);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border: 1.5px dashed var(--caramel);
+      cursor: zoom-in;
     }
-    .product-img .img-placeholder::before { content: '📷'; font-size: 1.8rem; opacity: 0.55; }
+    .product-img img { height: 260px; }
+    .product-img::after {
+      content: 'Ampliar';
+      position: absolute;
+      right: 0.7rem; bottom: 0.7rem;
+      padding: 0.25rem 0.7rem;
+      background: rgba(61, 43, 31, 0.85);
+      color: var(--cream);
+      font: 500 0.75rem var(--font-body);
+      border-radius: 2px;
+    }
 
-    .product-info { padding: 1.2rem 1.3rem 1.5rem; }
+    .product-info {
+      display: flex; flex-direction: column; flex: 1;
+      padding: 1.2rem 1.3rem 1.5rem;
+    }
     .product-info .cat {
       font-size: 0.7rem;
       letter-spacing: 0.15em;
@@ -327,26 +348,73 @@
       margin-bottom: 1rem;
       line-height: 1.6;
     }
-    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-footer { margin-top: auto; }
     .product-price {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
       font-style: italic;
-      font-family: var(--font-body);
-      font-weight: 300;
+      color: var(--text-muted);
     }
-    .btn-buy {
-      width: 36px; height: 36px;
+    .product-price.con-precio {
+      font-size: 1.15rem;
+      font-style: normal;
+      font-weight: 500;
+      color: var(--espresso);
+    }
+    .btn-whatsapp {
+      display: block;
+      padding: 0.8rem 1rem;
       background: var(--espresso);
       color: var(--cream);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: center;
       border-radius: 2px;
       transition: background 0.2s;
-      cursor: pointer;
-      border: none;
     }
-    .btn-buy:hover { background: var(--caramel); }
+    .btn-whatsapp:hover { background: var(--bark); }
+
+    /* Foto ampliada */
+    html:has(dialog[open]) { overflow: hidden; }
+    .photo-dialog {
+      margin: auto;
+      width: fit-content;
+      max-width: min(94vw, 900px);
+      max-height: 94vh;
+      border: none;
+      border-radius: 3px;
+      background: var(--warm-white);
+      color: var(--text);
+    }
+    .photo-dialog::backdrop { background: rgba(42, 31, 24, 0.8); }
+    .photo-dialog img {
+      width: auto; height: auto;
+      max-width: 100%;
+      max-height: 72vh;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .photo-info { padding: 1rem 1.3rem 1.3rem; }
+    .photo-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--espresso);
+      margin-bottom: 0.7rem;
+    }
+    .photo-close {
+      position: absolute;
+      top: 0.6rem; right: 0.6rem;
+      width: 44px; height: 44px;
+      border: none;
+      border-radius: 2px;
+      background: rgba(61, 43, 31, 0.85);
+      color: var(--cream);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
 
     /* ─── About / Nosotros ──────────────────────────────────── */
     .about { padding: 7rem 0; background: var(--warm-white); }
@@ -541,9 +609,6 @@
       .products-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      /* En tablet las 5 tarjetas fluyen normalmente, sin posicionamiento manual */
-      .products-grid .product-card:nth-child(4),
-      .products-grid .product-card:nth-child(5) { grid-column: unset; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
 
@@ -583,8 +648,6 @@
       .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
 
       .products-grid { grid-template-columns: 1fr; }
-      .products-grid .product-card:nth-child(4),
-      .products-grid .product-card:nth-child(5) { grid-column: unset; }
     }
   </style>
 </head>
@@ -672,91 +735,24 @@
         <p>Cada pieza, elegida por su calidad y diseño para hacer de tu hogar un lugar único.</p>
       </div>
 
-      <div class="products-grid">
-
-        <!-- 1. Placar -->
-        <div class="product-card reveal">
-          <div class="product-img">
-            <img src="images/web/placar-800.webp" srcset="images/web/placar-480.webp 480w, images/web/placar-800.webp 800w, images/web/placar-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="800" height="1067" loading="lazy" alt="Placar 1.60×2.20×0.53m">
-          </div>
-          <div class="product-info">
-            <span class="cat">Dormitorio</span>
-            <h3>Placar 1.60×2.20×0.53m</h3>
-            <p>Amplio espacio de guardado con diseño moderno. Ideal para dormitorios.</p>
-            <div class="product-footer">
-              <span class="product-price">Consultar precio</span>
-              <button class="btn-buy" onclick="window.location='#contacto'" title="Consultar">→</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Frente placard -->
-        <div class="product-card reveal reveal-delay-1">
-          <div class="product-img">
-            <img src="images/web/frente-placard-720.webp" srcset="images/web/frente-placard-480.webp 480w, images/web/frente-placard-720.webp 720w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="720" height="960" loading="lazy" alt="Frente Placard 1.70×2.40m">
-          </div>
-          <div class="product-info">
-            <span class="cat">Dormitorio</span>
-            <h3>Frente Placard 1.70×2.40m</h3>
-            <p>Frente de placard de gran porte, elegante y funcional para cualquier ambiente.</p>
-            <div class="product-footer">
-              <span class="product-price">Consultar precio</span>
-              <button class="btn-buy" onclick="window.location='#contacto'" title="Consultar">→</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Chifoniers -->
-        <div class="product-card reveal reveal-delay-2">
-          <div class="product-img">
-            <img src="images/web/chifoniers-800.webp" srcset="images/web/chifoniers-480.webp 480w, images/web/chifoniers-800.webp 800w, images/web/chifoniers-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="800" height="1067" loading="lazy" alt="Chifoniers">
-          </div>
-          <div class="product-info">
-            <span class="cat">Dormitorio</span>
-            <h3>Chifoniers</h3>
-            <p>Cómodas y prácticas, perfectas para organizar el dormitorio con estilo.</p>
-            <div class="product-footer">
-              <span class="product-price">Consultar precio</span>
-              <button class="btn-buy" onclick="window.location='#contacto'" title="Consultar">→</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Juego de Comedor Tapizado -->
-        <div class="product-card reveal reveal-delay-1">
-          <div class="product-img">
-            <img src="images/web/juego-comedor-800.webp" srcset="images/web/juego-comedor-480.webp 480w, images/web/juego-comedor-800.webp 800w, images/web/juego-comedor-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="800" height="1067" loading="lazy" alt="Juego de Comedor Tapizado">
-          </div>
-          <div class="product-info">
-            <span class="cat">Comedor</span>
-            <h3>Juego de Comedor Tapizado</h3>
-            <p>Mesa y sillas tapizadas para transformar tu comedor en un espacio de reunión.</p>
-            <div class="product-footer">
-              <span class="product-price">Consultar precio</span>
-              <button class="btn-buy" onclick="window.location='#contacto'" title="Consultar">→</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Modular Cristalero -->
-        <div class="product-card reveal reveal-delay-2">
-          <div class="product-img">
-            <img src="images/web/modular-cristalero-800.webp" srcset="images/web/modular-cristalero-480.webp 480w, images/web/modular-cristalero-800.webp 800w, images/web/modular-cristalero-1200.webp 1200w" sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px" width="800" height="1067" loading="lazy" alt="Modular Cristalero 1.20m">
-          </div>
-          <div class="product-info">
-            <span class="cat">Living</span>
-            <h3>Modular Cristalero 1.20m</h3>
-            <p>Modular con cristalero para exhibir con elegancia en el living o comedor.</p>
-            <div class="product-footer">
-              <span class="product-price">Consultar precio</span>
-              <button class="btn-buy" onclick="window.location='#contacto'" title="Consultar">→</button>
-            </div>
-          </div>
-        </div>
-
+      <!-- Los productos se cargan desde productos.js -->
+      <div class="product-filters" id="filtros" role="group" aria-label="Filtrar por ambiente"></div>
+      <div class="products-grid" id="lista-productos">
+        <noscript>
+          <p class="products-empty">Para ver el catálogo activá JavaScript o <a href="https://wa.me/5493764883868">escribinos por WhatsApp</a>.</p>
+        </noscript>
       </div>
     </div>
   </section>
+
+  <dialog class="photo-dialog" id="foto-ampliada" aria-labelledby="foto-titulo">
+    <button type="button" class="photo-close" aria-label="Cerrar foto">×</button>
+    <img alt="">
+    <div class="photo-info">
+      <h3 id="foto-titulo"></h3>
+      <a class="btn-whatsapp" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </dialog>
 
 
   <!-- ═══ NOSOTROS ══════════════════════════════════════════════ -->
@@ -935,9 +931,9 @@
         <div class="footer-col">
           <h4>Catálogo</h4>
           <ul>
-            <li><a href="#productos">Dormitorios</a></li>
-            <li><a href="#productos">Comedor</a></li>
-            <li><a href="#productos">Living</a></li>
+            <li><a href="#productos" data-filtro="Dormitorio">Dormitorios</a></li>
+            <li><a href="#productos" data-filtro="Comedor">Comedor</a></li>
+            <li><a href="#productos" data-filtro="Living">Living</a></li>
           </ul>
         </div>
 
@@ -967,7 +963,110 @@
 
 
   <!-- ═══ JAVASCRIPT ════════════════════════════════════════════ -->
+  <script src="productos.js"></script>
   <script>
+    const WHATSAPP = '5493764883868';
+    const linkWhatsApp = texto => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
+    /* ── Catálogo ──────────────────────────────────────────── */
+    const productos = typeof PRODUCTOS === 'undefined' ? [] : PRODUCTOS;
+    const lista     = document.getElementById('lista-productos');
+    const filtros   = document.getElementById('filtros');
+    const dialogo   = document.getElementById('foto-ampliada');
+
+    function crear(tag, clase, texto) {
+      const el = document.createElement(tag);
+      if (clase) el.className = clase;
+      if (texto) el.textContent = texto;
+      return el;
+    }
+
+    function consultaProducto(p) {
+      return linkWhatsApp(`Hola! Vi en la web este producto y quiero consultar: *${p.nombre}*`);
+    }
+
+    function ponerFoto(img, p, sizes) {
+      img.alt = p.nombre;
+      if (p.web) {
+        const ruta = ancho => `images/web/${p.web.archivo}-${ancho}.webp`;
+        img.sizes  = sizes;
+        img.srcset = p.web.anchos.map(a => `${ruta(a)} ${a}w`).join(', ');
+        img.src    = ruta(p.web.anchos[0]);
+      } else {
+        img.removeAttribute('srcset');
+        img.src = 'images/' + encodeURIComponent(p.foto);
+      }
+    }
+
+    function ampliarFoto(p) {
+      ponerFoto(dialogo.querySelector('img'), p, '(max-width: 960px) 94vw, 900px');
+      dialogo.querySelector('h3').textContent = p.nombre;
+      dialogo.querySelector('.btn-whatsapp').href = consultaProducto(p);
+      dialogo.showModal();
+    }
+
+    function crearTarjeta(p, i) {
+      const card = crear('article', `product-card reveal reveal-delay-${i % 3}`);
+      card.dataset.ambiente = p.ambiente;
+
+      const foto = crear('button', 'product-img');
+      foto.type = 'button';
+      foto.setAttribute('aria-label', `Ampliar foto de ${p.nombre}`);
+      foto.addEventListener('click', () => ampliarFoto(p));
+      const img = crear('img');
+      img.loading = 'lazy';
+      ponerFoto(img, p, '(max-width: 768px) calc(100vw - 4rem), (max-width: 1024px) calc(50vw - 3rem), 370px');
+      foto.append(img);
+
+      const tienePrecio = typeof p.precio === 'number';
+      const consultar = crear('a', 'btn-whatsapp', 'Consultar por WhatsApp');
+      consultar.href = consultaProducto(p);
+      consultar.target = '_blank';
+      consultar.rel = 'noopener';
+      consultar.setAttribute('aria-label', `Consultar por WhatsApp: ${p.nombre}`);
+
+      const pie = crear('div', 'product-footer');
+      pie.append(
+        crear('span', 'product-price' + (tienePrecio ? ' con-precio' : ''),
+          tienePrecio ? '$ ' + p.precio.toLocaleString('es-AR') : 'Consultar precio'),
+        consultar
+      );
+
+      const info = crear('div', 'product-info');
+      info.append(crear('span', 'cat', p.ambiente), crear('h3', '', p.nombre), crear('p', '', p.descripcion), pie);
+      card.append(foto, info);
+      return card;
+    }
+
+    function filtrar(ambiente) {
+      filtros.querySelectorAll('button').forEach(b =>
+        b.setAttribute('aria-pressed', b.dataset.ambiente === ambiente));
+      lista.querySelectorAll('.product-card').forEach(c => {
+        c.hidden = ambiente !== '' && c.dataset.ambiente !== ambiente;
+      });
+    }
+
+    if (productos.length) {
+      lista.replaceChildren(...productos.map(crearTarjeta));
+      ['', ...new Set(productos.map(p => p.ambiente))].forEach(ambiente => {
+        const b = crear('button', 'filter-btn', ambiente || 'Todos');
+        b.type = 'button';
+        b.dataset.ambiente = ambiente;
+        b.addEventListener('click', () => filtrar(ambiente));
+        filtros.append(b);
+      });
+      filtrar('');
+    } else {
+      lista.replaceChildren(crear('p', 'products-empty', 'Escribinos por WhatsApp y te contamos qué muebles tenemos disponibles.'));
+    }
+
+    // Los enlaces del pie abren el catálogo ya filtrado
+    document.querySelectorAll('[data-filtro]').forEach(a =>
+      a.addEventListener('click', () => filtrar(a.dataset.filtro)));
+
+    dialogo.querySelector('.photo-close').addEventListener('click', () => dialogo.close());
+    dialogo.addEventListener('click', e => { if (e.target === dialogo) dialogo.close(); });
+
     /* ── Scroll reveal ─────────────────────────────────────── */
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {
@@ -1026,8 +1125,7 @@
         (interes  ? `*Interés:* ${interes}\n`    : '') +
         (mensaje  ? `*Mensaje:* ${mensaje}`       : '');
 
-      const numero = '5493764883868';
-      window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank');
+      window.open(linkWhatsApp(texto), '_blank');
     }
   </script>
 
